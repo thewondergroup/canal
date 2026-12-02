@@ -2,7 +2,7 @@
 """Builds the Canal static site. Media is local (img/, video/, pdf/).
 If a site photo hasn't been added yet, a stand-in from the photos we do have is used,
 so the build always previews properly. Re-run after adding media."""
-import os
+import os, json
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 CDN = "https://cdn.prod.website-files.com/67e6bf22004be258360f5e1b/"
@@ -53,7 +53,7 @@ def has(path):
 
 
 ARR = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
-NAV = [("index.html", "Home"), ("menus.html", "Menus"), ("festive.html", "Christmas"), ("groups.html", "Groups & events"), ("find-us.html", "Find us")]
+NAV = [("index.html", "Home"), ("our-menus.html", "Menus"), ("festive.html", "Christmas"), ("groups.html", "Groups & events"), ("find-us.html", "Find us")]
 
 
 def ph(name, alt, cls="", cap=""):
@@ -66,23 +66,24 @@ def reel(name, alt):
             f'aria-label="{alt}"><source src="video/{name}.mp4" type="video/mp4"></video></div>')
 
 
-def head(title, desc, slug, solid=False):
-    og = img("og.jpg")
+def head(title, desc, slug, solid=False, base="", og=None, extra="", otype="website"):
+    og = og or img("og.jpg")
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{f'<base href="{base}">' if base else ""}
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://www.canalrestaurant.com/{slug}">
-<meta property="og:type" content="website"><meta property="og:title" content="{title}">
+<meta property="og:type" content="{otype}"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}"><meta property="og:image" content="https://www.canalrestaurant.com/{og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F8B830">
 <link rel="icon" href="img/logo-caramel.png">
 <link rel="preload" href="fonts/GeigyLLSub-Medium.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=36">
+<link rel="stylesheet" href="css/style.css?v=37">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Restaurant","name":"Canal","url":"https://www.canalrestaurant.com/",
 "telephone":"+442081766073","email":"hello@canalrestaurant.com","servesCuisine":"Modern European","priceRange":"££",
@@ -91,7 +92,7 @@ def head(title, desc, slug, solid=False):
 {{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"20:30"}}],
 "acceptsReservations":"{BOOK}","sameAs":["{INSTA}"]}}
 </script>
-</head>
+{extra}</head>
 <body{' class="solid-header"' if solid else ''}>
 """
 
@@ -109,7 +110,7 @@ def header(cur):
   </div>
 </header>
 <div class="menu">
-  {mnav}<a class="big" href="faq.html">FAQs</a>
+  {mnav}<a class="big" href="faq-t-c.html">FAQs</a><a class="big" href="blog.html">Blog</a>
   <div class="menu-foot">
     <a class="btn" href="{BOOK}" target="_blank" rel="noopener" style="align-self:flex-start">Book a table</a>
     <a href="{GIFT}" target="_blank" rel="noopener">Gift vouchers</a>
@@ -127,7 +128,7 @@ FOOT = f"""<footer class="footer">
       <div><h4>Find us</h4><ul><li>Canal, Mason &amp; Fifth</li><li>11b Woodfield Road</li><li>Westbourne Park, London W9 2BA</li><li><a href="{MAPS}" target="_blank" rel="noopener">Directions →</a></li></ul></div>
       <div><h4>Open</h4><ul><li>Mon – Sat · 12pm – 10pm</li><li>Sunday · 12pm – 8.30pm</li><li>Bar &amp; terrace all day</li></ul></div>
       <div><h4>Say hello</h4><ul><li><a href="mailto:hello@canalrestaurant.com">hello@canalrestaurant.com</a></li><li><a href="tel:+442081766073">020 8176 6073</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">@canal.canal.canal</a></li><li>Press: <a href="mailto:canal@crabcommunications.com">canal@crabcommunications.com</a></li></ul></div>
-      <div><h4>More</h4><ul><li><a href="{BOOK}" target="_blank" rel="noopener">Book a table</a></li><li><a href="{GIFT}" target="_blank" rel="noopener">Gift vouchers</a></li><li><a href="groups.html">Private hire</a></li><li><a href="faq.html">FAQs &amp; terms</a></li><li><a href="mailto:careers@canalrestaurant.com">Careers</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="{BOOK}" target="_blank" rel="noopener">Book a table</a></li><li><a href="{GIFT}" target="_blank" rel="noopener">Gift vouchers</a></li><li><a href="groups.html">Private hire</a></li><li><a href="faq-t-c.html">FAQs &amp; terms</a></li><li><a href="blog.html">Blog</a></li><li><a href="mailto:careers@canalrestaurant.com">Careers</a></li></ul></div>
     </div>
     <div class="fbottom"><span>© Canal 2026</span><span>Splish, splash.</span></div>
   </div>
@@ -209,7 +210,7 @@ h += f"""
   </div>
   <div class="foot">
     <div>
-      <div class="btns"><a class="btn" href="{BOOK}" target="_blank" rel="noopener">Book a table {ARR}</a><a class="btn line" href="menus.html">Our menus</a></div>
+      <div class="btns"><a class="btn" href="{BOOK}" target="_blank" rel="noopener">Book a table {ARR}</a><a class="btn line" href="our-menus.html">Our menus</a></div>
     </div>
     <div class="live" data-live aria-live="polite"><span class="live-item">Mon – Sat 12 – 10pm</span><span class="live-item">Sun 12 – 8.30pm</span></div>
   </div>
@@ -227,18 +228,18 @@ h += f"""
 <!-- Lunch / dinner / festive -->
 <section class="sec s">
   <div class="wrap services swipe">
-    <a class="rv" href="menus.html">{ph('plates-overhead-a.jpg', 'Lunch plates on the table at Canal')}<div class="row"><h3>Lunch</h3><span>From 12, every day</span></div><p>Plates for the table and a terrace in the sun.</p></a>
-    <a class="rv" href="menus.html">{ph('table-schnitzel.jpg', 'Dinner at Canal with a glass of wine')}<div class="row"><h3>Dinner</h3><span>Until 10, Sun 8.30</span></div><p>Seasonal, modern European, mostly for sharing.</p></a>
-    <a class="rv" href="menus.html#drinks">{ph('cocktails.jpg', 'Cocktails on the bar at Canal')}<div class="row"><h3>The bar &amp; terrace</h3><span>Walk in, all day</span></div><p>No booking needed for drinks. Cocktails, wine by the glass and snacks.</p></a>
+    <a class="rv" href="our-menus.html">{ph('plates-overhead-a.jpg', 'Lunch plates on the table at Canal')}<div class="row"><h3>Lunch</h3><span>From 12, every day</span></div><p>Plates for the table and a terrace in the sun.</p></a>
+    <a class="rv" href="our-menus.html">{ph('table-schnitzel.jpg', 'Dinner at Canal with a glass of wine')}<div class="row"><h3>Dinner</h3><span>Until 10, Sun 8.30</span></div><p>Seasonal, modern European, mostly for sharing.</p></a>
+    <a class="rv" href="our-menus.html#drinks">{ph('cocktails.jpg', 'Cocktails on the bar at Canal')}<div class="row"><h3>The bar &amp; terrace</h3><span>Walk in, all day</span></div><p>No booking needed for drinks. Cocktails, wine by the glass and snacks.</p></a>
   </div>
 </section>
 
 <!-- Menus -->
-<section class="menu-reveal" data-reveal>
+<section class="menu-reveal" id="Menus" data-reveal>
   <div class="wrap">
     <div class="top rv"><span>Sample menus</span><span>Changes through the week</span></div>
-    <a class="mr-row rv" href="menus.html" data-img="img/wall-crudo.jpg"><span class="w">Food</span><span class="m">Lunch &amp; dinner, mostly for sharing</span><img class="thumb" src="img/wall-crudo.jpg" alt="">{ARR}</a>
-    <a class="mr-row rv" href="menus.html#drinks" data-img="img/cocktails.jpg"><span class="w">Drinks</span><span class="m">Cocktails, beer &amp; wine by the glass</span><img class="thumb" src="img/cocktails.jpg" alt="">{ARR}</a>
+    <a class="mr-row rv" href="our-menus.html" data-img="img/wall-crudo.jpg"><span class="w">Food</span><span class="m">Lunch &amp; dinner, mostly for sharing</span><img class="thumb" src="img/wall-crudo.jpg" alt="">{ARR}</a>
+    <a class="mr-row rv" href="our-menus.html#drinks" data-img="img/cocktails.jpg"><span class="w">Drinks</span><span class="m">Cocktails, beer &amp; wine by the glass</span><img class="thumb" src="img/cocktails.jpg" alt="">{ARR}</a>
     <a class="mr-row rv" href="festive.html" data-img="img/festive2.jpg"><span class="w">Christmas</span><span class="m">Festive sharing menu &amp; Christmas Day</span><img class="thumb" src="img/festive2.jpg" alt="">{ARR}</a>
   </div>
   <div class="mr-float" aria-hidden="true"><img alt=""></div>
@@ -273,13 +274,13 @@ h += f"""
     <div class="wide-txt rv">
       <h2>Bouillabaisse by the water</h2>
       <div><p class="lead">Inspired by Marseille, served in courses for the table. £75 per person, for groups of 6 or more.</p>
-        <div class="btns"><a class="btn" href="{ENQ}" target="_blank" rel="noopener">Enquire</a><a class="btn line" href="menus.html#bouillabaisse">View menu</a></div></div>
+        <div class="btns"><a class="btn" href="{ENQ}" target="_blank" rel="noopener">Enquire</a><a class="btn line" href="our-menus.html#bouillabaisse">View menu</a></div></div>
     </div>
   </div>
 </section>
 
 <!-- Groups -->
-<section class="sec">
+<section class="sec" id="group-events-enquire">
   <div class="wrap feat flip">
     <div class="txt rv">
       <span class="tag">Groups &amp; private hire</span>
@@ -363,8 +364,8 @@ def book_band(title="Have you booked yet?", label="Book a table", href=None, ext
 
 # ===================================================================== MENUS
 m = head("Menus | Canal, Westbourne Park",
-         "Canal's seasonal food menu and drinks list, plus bouillabaisse for groups of 6+ (£75pp). Modern European on the Grand Union Canal, Westbourne Park.", "menus")
-m += header("menus.html")
+         "Canal's seasonal food menu and drinks list, plus bouillabaisse for groups of 6+ (£75pp). Modern European on the Grand Union Canal, Westbourne Park.", "our-menus")
+m += header("our-menus.html")
 m += f"""
 <section class="phero short-hero">
   <div class="media"><img src="img/plates-overhead-b.jpg" alt="Plates on the table at Canal"></div>
@@ -415,7 +416,7 @@ m += f"""
 """
 m += book_band()
 m += FOOT
-write("menus.html", m)
+write("our-menus.html", m)
 
 # ===================================================================== FESTIVE
 def xcard(media, big, label, line, cta_html, menu_html):
@@ -660,8 +661,8 @@ for grp, qs in faqs:
         "".join(f'<details><summary>{q}</summary><div class="a"><p>{a}</p></div></details>' for q, a in qs) + "</div></div>"
 
 q = head("FAQs & Terms | Canal, Westbourne Park",
-         "Bookings, cancellations, dogs, children, accessibility, dietary requirements, corkage and gift vouchers at Canal, Westbourne Park.", "faq", solid=True)
-q += header("faq.html")
+         "Bookings, cancellations, dogs, children, accessibility, dietary requirements, corkage and gift vouchers at Canal, Westbourne Park.", "faq-t-c", solid=True)
+q += header("faq-t-c.html")
 q += f"""
 <section class="phero flat"><div class="in wrap" style="padding-left:var(--g)"><span class="tag">FAQs &amp; terms</span><h1>Good to know.</h1></div></section>
 <section class="sec">
@@ -676,7 +677,7 @@ q += f"""
     <span class="tag">The small print</span>
     <h3 id="bookings">Bookings</h3>
     <p>Bookings are for dining. Outdoor tables are part heated and part covered and subject to the weather. Card details secure bookings; late cancellations and no-shows are charged as set out above.</p>
-    <h3 id="privacy">Privacy</h3>
+    <h3 id="privacy-policy">Privacy</h3>
     <p>When you book or sign up we collect your name, email, phone number and, where given, address. We don’t store card details or share your data beyond the booking and events platforms that run the restaurant. Email hello@canalrestaurant.com to see, correct or delete your data; we may need to verify your identity. Anything shared publicly on social media may stay visible there. We’ll post any changes to this policy here.</p>
     <h3 id="complaints">Complaints</h3>
     <p>We’d always rather hear it on the day. Otherwise email hello@canalrestaurant.com or write to Quality Restaurants Limited, MCA, One Canada Square, 9th Floor, London E14 5AA. We aim to propose a course of action within one working week.</p>
@@ -685,6 +686,170 @@ q += f"""
 """
 q += book_band()
 q += FOOT
-write("faq.html", q)
+write("faq-t-c.html", q)
+
+# ===================================================================== BLOG (kept at the old Webflow URLs)
+import re as _re
+SITE = "https://www.canalrestaurant.com/"
+BLOG_ORDER = ["canal-seasonal-menu-explained", "romantic-restaurant-london", "large-group-dinner-west-london",
+    "corporate-dinner-west-london", "best-looking-new-restaurants-london", "family-restaurant-west-london",
+    "autumn-dining-canal-west-london", "canalside-dining-in-london", "what-to-order-from-canal-menu",
+    "seasonal-eating-at-canal", "table-cheeseburger-canal-westbourne-park", "birthday-dinner-in-west-london",
+    "the-taxi-house-story-westbourne-park", "dog-friendly-restaurant-in-west-london", "private-dining-west-london",
+    "bouillabaisse-by-the-canal", "westbourne-park-west-londons-neighbourhood", "first-time-at-canal-heres-what-to-expect",
+    "summer-dining-canal-terrace-west-london", "best-outdoor-restaurant-terraces-in-london", "sunday-lunch-west-london",
+    "canal-restaurant-westbourne-park-origin-story"]
+BLOG_IMG = {
+    "autumn-dining-canal-west-london": ("window-table.jpg", "A window table at Canal looking out to the water"),
+    "best-looking-new-restaurants-london": ("interior.jpg", "The dining room and zinc-panelled wine wall at Canal"),
+    "best-outdoor-restaurant-terraces-in-london": ("terrace.jpg", "Lunch on Canal's terrace by the Grand Union Canal"),
+    "birthday-dinner-in-west-london": ("banquette.jpg", "A banquette table in Canal's dining room"),
+    "bouillabaisse-by-the-canal": ("bouillabaisse.jpg", "Bouillabaisse with rouille and bread at Canal"),
+    "canal-restaurant-westbourne-park-origin-story": ("art-wall.jpg", "Canal's dining room with art on the concrete wall"),
+    "canal-seasonal-menu-explained": ("spread-spring.jpg", "A spread of seasonal plates at Canal"),
+    "canalside-dining-in-london": ("og.jpg", "Plates on Canal's terrace beside the Grand Union Canal"),
+    "corporate-dinner-west-london": ("group.jpg", "A table of sharing plates for a group at Canal"),
+    "dog-friendly-restaurant-in-west-london": ("table-octopus.jpg", "Lunch on the table at Canal"),
+    "family-restaurant-west-london": ("plates-overhead-a.jpg", "Plates for the table at Canal"),
+    "first-time-at-canal-heres-what-to-expect": ("room-waiter.jpg", "A waiter crossing Canal's dining room"),
+    "large-group-dinner-west-london": ("plates-overhead-b.jpg", "Sharing plates across a group table at Canal"),
+    "private-dining-west-london": ("mural.jpg", "A table beneath the mural at Canal"),
+    "romantic-restaurant-london": ("crudo-plate.jpg", "Crudo at Canal"),
+    "seasonal-eating-at-canal": ("wall-langoustine.jpg", "Langoustines on the canal wall at Canal"),
+    "summer-dining-canal-terrace-west-london": ("cocktails.jpg", "Cocktails on the bar at Canal"),
+    "sunday-lunch-west-london": ("spread.jpg", "Sunday lunch plates at Canal"),
+    "table-cheeseburger-canal-westbourne-park": ("table-schnitzel.jpg", "Dinner plates and wine at Canal"),
+    "the-taxi-house-story-westbourne-park": ("archive-narrowboat.jpg", "An archive photograph of a narrowboat on the canal"),
+    "westbourne-park-west-londons-neighbourhood": ("archive-barge.jpg", "An archive photograph of a barge on the canal"),
+    "what-to-order-from-canal-menu": ("wall-pasta.jpg", "Pasta on the canal wall at Canal"),
+}
+
+
+def load_posts():
+    posts = {}
+    for fn in sorted(os.listdir(os.path.join(OUT, "data", "blog-src"))):
+        txt = open(os.path.join(OUT, "data", "blog-src", fn)).read()
+        for chunk in txt.split("@@")[1:]:
+            lines = chunk.split("\n")
+            slug, title, desc, h1, _alt = [x.strip() for x in lines[:5]]
+            posts[slug] = dict(title=title, desc=desc, h1=h1, html="\n".join(lines[5:]).strip())
+    return posts
+
+
+def fix_links(html):
+    def href(m):
+        u = m.group(1).replace("&amp;", "&")
+        ext = False
+        if "sevenrooms.com" in u:
+            u, ext = BOOK, True
+        elif "giftpro" in u:
+            u, ext = GIFT, True
+        elif _re.search(r"canalrestaurant\.com/?#Menus", u) or u.rstrip("/").endswith("/our-menus"):
+            u = "our-menus.html"
+        elif "group-events-enquire" in u:
+            u = "groups.html"
+        elif "/faq-t-c" in u:
+            u = "faq-t-c.html" + ("#" + u.split("#")[1] if "#" in u else "")
+        elif "canalrestaurant.com/blog/" in u:
+            u = "blog/" + u.split("/blog/")[1].strip("/")
+        elif u.startswith("http"):
+            ext = True
+        t = ' target="_blank" rel="noopener"' if ext else ""
+        return f'<a href="{u}"{t}>'
+    html = _re.sub(r'<a href="([^"]*)">', href, html)
+    html = _re.sub(r'(<a [^>]*>) ', r' \1', html)
+    html = _re.sub(r'<(h[23])><strong>(.*?)</strong></\1>', r'<\1>\2</\1>', html)
+    return html
+
+
+POSTS = load_posts()
+assert set(POSTS) == set(BLOG_ORDER) == set(BLOG_IMG), set(POSTS) ^ set(BLOG_ORDER)
+os.makedirs(os.path.join(OUT, "blog"), exist_ok=True)
+
+
+def card(slug, cls=""):
+    p = POSTS[slug]
+    im, alt = BLOG_IMG[slug]
+    return f"""<a class="bcard rv {cls}" href="blog/{slug}">{ph(im, alt)}<h3>{p['h1']}</h3><p>{p['desc']}</p></a>"""
+
+
+for i, slug in enumerate(BLOG_ORDER):
+    p = POSTS[slug]
+    im, alt = BLOG_IMG[slug]
+    ld = ('<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"], "description": p["desc"],
+        "image": SITE + "img/" + im, "mainEntityOfPage": SITE + "blog/" + slug,
+        "publisher": {"@type": "Organization", "name": "Canal", "url": SITE}}) + "</script>\n")
+    b = head(p["title"], p["desc"].replace('"', "&quot;"), "blog/" + slug, solid=True, base="../",
+             og="img/" + im, extra=ld, otype="article")
+    b += header("blog.html")
+    more = [x for x in BLOG_ORDER if x != slug]
+    more = more[i % len(more):] + more[:i % len(more)]
+    b += f"""
+<article class="post">
+  <header class="post-head wrap">
+    <a class="tag" href="blog.html">Blog</a>
+    <h1>{p['h1']}</h1>
+  </header>
+  <div class="post-img wrap">{ph(im, alt)}</div>
+  <div class="post-body wrap">{fix_links(p['html'])}
+    <div class="btns"><a class="btn" href="{BOOK}" target="_blank" rel="noopener">Book a table {ARR}</a><a class="btn line" href="our-menus.html">Our menus</a></div>
+  </div>
+</article>
+<section class="sec s">
+  <div class="wrap">
+    <div class="more-head rv"><h2 class="h2">More from the canal</h2><a class="arrow-link" href="blog.html">All posts {ARR}</a></div>
+    <div class="bgrid three">{''.join(card(x) for x in more[:3])}</div>
+  </div>
+</section>
+"""
+    b += FOOT
+    write(f"blog/{slug}.html", b)
+
+bl = head("Blog | Canal, Westbourne Park",
+          "Explore the Canal Restaurant blog for seasonal recipes, chef insights, restaurant stories, local guides and the latest news from Westbourne Park.",
+          "blog", solid=True)
+bl += header("blog.html")
+bl += f"""
+<section class="phero flat"><div class="in wrap" style="padding-left:var(--g)"><span class="tag">Blog</span><h1>Notes from the water.</h1></div></section>
+<section class="sec">
+  <div class="wrap bgrid">{''.join(card(x) for x in BLOG_ORDER)}</div>
+</section>
+"""
+bl += book_band()
+bl += FOOT
+write("blog.html", bl)
+
+
+# ===================================================================== REDIRECTS, 404, SITEMAP
+def redirect(name, to):
+    write(name, f"""<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Canal</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{to.replace('.html', '')}">
+<meta http-equiv="refresh" content="0; url={to}">
+<script>location.replace("{to}" + location.hash)</script></head>
+<body><a href="{to}">Continue to Canal</a></body></html>
+""")
+
+
+redirect("menus.html", "our-menus.html")   # preview-site names
+redirect("faq.html", "faq-t-c.html")
+
+nf = head("Page not found | Canal", "This page has moved. Find our menus, bookings and more at Canal, Westbourne Park.", "", solid=True, base="/")
+nf = nf.replace('<link rel="canonical" href="https://www.canalrestaurant.com/">', '<meta name="robots" content="noindex">')
+nf += header("")
+nf += f"""
+<section class="phero flat"><div class="in wrap" style="padding-left:var(--g)"><span class="tag">404</span><h1>Lost on the towpath.</h1></div></section>
+<section class="sec"><div class="wrap">
+  <p class="body" style="max-width:52ch;margin-bottom:28px">That page has moved or never existed. Try one of these instead.</p>
+  <div class="btns"><a class="btn" href="index.html">Home {ARR}</a><a class="btn line" href="our-menus.html">Menus</a><a class="btn line" href="festive.html">Christmas</a><a class="btn line" href="groups.html">Groups &amp; events</a><a class="btn line" href="blog.html">Blog</a></div>
+</div></section>
+"""
+nf += FOOT
+write("404.html", nf)
+
+urls = ["", "our-menus", "festive", "groups", "find-us", "faq-t-c", "blog"] + ["blog/" + x for x in BLOG_ORDER]
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
 
 print("stand-ins used:", _used)
