@@ -173,7 +173,18 @@ TICKER = '<div class="ticker" aria-hidden="true"><div class="t">' + \
     "".join(f"<span>{t}<i></i></span>" for t in TICK_ITEMS * 2) + "</div></div>"
 
 
+def clean_urls(html):
+    """Internal links without .html, matching the old site's addresses (/our-menus, /festive ...)."""
+    import re
+    html = re.sub(r'(href|url)=(["\']?)index\.html(#[^"\' >]*)?', lambda m: f'{m.group(1)}={m.group(2)}./{m.group(3) or ""}', html)
+    html = re.sub(r'(href|url)=(["\']?)(?!https?:|//|mailto:|tel:)([\w/-]+)\.html', r'\1=\2\3', html)
+    html = re.sub(r'(location\.replace\(")([\w/-]+)\.html', r'\1\2', html)
+    return html
+
+
 def write(name, html):
+    if name.endswith(".html"):
+        html = clean_urls(html)
     with open(os.path.join(OUT, name), "w") as f:
         f.write(html)
     print("wrote", name)
