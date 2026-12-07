@@ -807,3 +807,8 @@ body.locked .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 .more-head .arrow-link svg{width:16px}
 @media (max-width:900px){.bgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.bgrid{grid-template-columns:1fr}.post-body{font-size:17px}}
+
+/* v38 — agency credit */
+.fbottom .credit{display:inline-flex;align-items:baseline;gap:6px;transition:opacity .25s}
+.fbottom .credit span{font-family:"Julius Sans One",var(--font);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.fbottom .credit:hover{opacity:.8}
