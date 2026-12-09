@@ -81,7 +81,10 @@ def head(title, desc, slug, solid=False, base="", og=None, extra="", otype="webs
 <meta property="og:description" content="{desc}"><meta property="og:image" content="https://www.canalrestaurant.com/{og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F8B830">
-<link rel="icon" href="img/logo-caramel.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/GeigyLLSub-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY">
