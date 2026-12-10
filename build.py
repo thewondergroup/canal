@@ -71,8 +71,16 @@ def head(title, desc, slug, solid=False, base="", og=None, extra="", otype="webs
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','GTM-KX7R8KM3');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="otEjUCPTHeNP0hpx2jy69aX502khWI7okR4it3xv5MI">
 {f'<base href="{base}">' if base else ""}
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -88,9 +96,10 @@ def head(title, desc, slug, solid=False, base="", og=None, extra="", otype="webs
 <link rel="preload" href="fonts/GeigyLLSub-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY">
-<link rel="stylesheet" href="css/style.css?v=38">
+<link rel="stylesheet" href="css/style.css?v=39">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Restaurant","name":"Canal","url":"https://www.canalrestaurant.com/",
+"image":"https://www.canalrestaurant.com/img/og.jpg","hasMenu":"https://www.canalrestaurant.com/our-menus",
 "telephone":"+442081766073","email":"hello@canalrestaurant.com","servesCuisine":"Modern European","priceRange":"££",
 "address":{{"@type":"PostalAddress","streetAddress":"11b Woodfield Road","addressLocality":"London","postalCode":"W9 2BA","addressCountry":"GB"}},
 "openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"22:00"}},
@@ -99,6 +108,9 @@ def head(title, desc, slug, solid=False, base="", og=None, extra="", otype="webs
 </script>
 {extra}</head>
 <body{' class="solid-header"' if solid else ''}>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX7R8KM3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 """
 
 
@@ -221,6 +233,7 @@ h += f"""
     <video class="m-only" autoplay muted loop playsinline poster="video/v-terrace-table.jpg" aria-label="A group at lunch on the terrace, seen from above"><source src="video/v-terrace-table.mp4" type="video/mp4"></video>
   </div>
   <div class="center">
+    <h1 class="vh">Canal: a modern European waterside restaurant in Westbourne Park</h1>
     <img src="img/logo-white.png" alt="Canal">
     <span class="spaced">Westbourne Park</span>
   </div>
@@ -676,8 +689,11 @@ for grp, qs in faqs:
     fq += f'<div class="faq-group rv"><h3>{grp}</h3><div class="faq">' + \
         "".join(f'<details><summary>{q}</summary><div class="a"><p>{a}</p></div></details>' for q, a in qs) + "</div></div>"
 
+_faq_ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": _q, "acceptedAnswer": {"@type": "Answer", "text": _a}} for _g, _qs in faqs for _q, _a in _qs]},
+    ensure_ascii=False) + "</script>\n"
 q = head("FAQs & Terms | Canal, Westbourne Park",
-         "Bookings, cancellations, dogs, children, accessibility, dietary requirements, corkage and gift vouchers at Canal, Westbourne Park.", "faq-t-c", solid=True)
+         "Bookings, cancellations, dogs, children, accessibility, dietary requirements, corkage and gift vouchers at Canal, Westbourne Park.", "faq-t-c", solid=True, extra=_faq_ld)
 q += header("faq-t-c.html")
 q += f"""
 <section class="phero flat"><div class="in wrap" style="padding-left:var(--g)"><span class="tag">FAQs &amp; terms</span><h1>Good to know.</h1></div></section>
@@ -707,7 +723,7 @@ write("faq-t-c.html", q)
 # ===================================================================== BLOG (kept at the old Webflow URLs)
 import re as _re
 SITE = "https://www.canalrestaurant.com/"
-BLOG_ORDER = ["canal-seasonal-menu-explained", "romantic-restaurant-london", "large-group-dinner-west-london",
+BLOG_ORDER = ["grand-union-canal-walk-west-london", "canal-seasonal-menu-explained", "romantic-restaurant-london", "large-group-dinner-west-london",
     "corporate-dinner-west-london", "best-looking-new-restaurants-london", "family-restaurant-west-london",
     "autumn-dining-canal-west-london", "canalside-dining-in-london", "what-to-order-from-canal-menu",
     "seasonal-eating-at-canal", "table-cheeseburger-canal-westbourne-park", "birthday-dinner-in-west-london",
@@ -716,6 +732,7 @@ BLOG_ORDER = ["canal-seasonal-menu-explained", "romantic-restaurant-london", "la
     "summer-dining-canal-terrace-west-london", "best-outdoor-restaurant-terraces-in-london", "sunday-lunch-west-london",
     "canal-restaurant-westbourne-park-origin-story"]
 BLOG_IMG = {
+    "grand-union-canal-walk-west-london": ("terrace-turbot-shrimp.jpg", "Turbot and shrimp dish served on the terrace at Canal in Westbourne Park"),
     "autumn-dining-canal-west-london": ("window-table.jpg", "A window table at Canal looking out to the water"),
     "best-looking-new-restaurants-london": ("interior.jpg", "The dining room and zinc-panelled wine wall at Canal"),
     "best-outdoor-restaurant-terraces-in-london": ("terrace.jpg", "Lunch on Canal's terrace by the Grand Union Canal"),

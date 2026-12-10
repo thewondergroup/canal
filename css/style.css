@@ -812,3 +812,5 @@ body.locked .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 .fbottom .credit{display:inline-flex;align-items:baseline;gap:6px;transition:opacity .25s}
 .fbottom .credit span{font-family:"Julius Sans One",var(--font);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .fbottom .credit:hover{opacity:.8}
+
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
