@@ -241,7 +241,7 @@ def arch(name, alt, cap):
 
 
 h = head("Canal | Waterside Restaurant & Terrace, Westbourne Park",
-         "Canal is a modern European restaurant on the Grand Union Canal at Westbourne Park, with a sun-soaked south-facing terrace, seasonal menus and cocktails by the water.", "")
+         "Canal is a modern European restaurant on the Grand Union Canal in Westbourne Park, with a south-facing terrace, seasonal menus and cocktails by the water.", "")
 h += header("index.html")
 h += f"""
 <section class="hero split">
@@ -363,7 +363,7 @@ h += f"""
 <!-- Instagram -->
 <section class="ig" aria-label="Canal on Instagram">
   <div class="wrap ig-head"><a href="{INSTA}" target="_blank" rel="noopener">@canal.canal.canal</a><span>Instagram</span></div>
-  <div class="ig-track"><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/plate-logo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-crudo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/mural.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/crudo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-toast.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/olives.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/schnitzel.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/archive-tub.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-lemon.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/art-wall.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/crudo-plate.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/archive-swimmer.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/plate-logo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-crudo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/mural.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/crudo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-toast.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/olives.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/schnitzel.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/archive-tub.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-lemon.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/art-wall.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/crudo-plate.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/archive-swimmer.jpg" alt="" loading="lazy"></a></div>
+  <div class="ig-track" aria-hidden="true"><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/plate-logo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-crudo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/mural.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/crudo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-toast.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/olives.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/schnitzel.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/archive-tub.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-lemon.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/art-wall.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/crudo-plate.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/archive-swimmer.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/plate-logo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-crudo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/mural.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/crudo.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-toast.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/olives.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/schnitzel.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/archive-tub.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/wall-lemon.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/art-wall.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/crudo-plate.jpg" alt="" loading="lazy"></a><a href="{INSTA}" target="_blank" rel="noopener" tabindex="-1"><img src="img/archive-swimmer.jpg" alt="" loading="lazy"></a></div>
 </section>
 
 <!-- Find us -->
@@ -494,7 +494,7 @@ XMAS_MENU = """<div><h4>To start</h4><ul><li>Forget de Brimont, Brut Terroir, Ch
 PARTY_MENU = """<div><h4>Sizes</h4><ul><li>Book online · up to 30</li><li>Seated · 50 – 70</li><li>Standing · up to 100</li><li>Standing, with the terrace · up to 150</li></ul>
 <h4>Food</h4><ul><li>Seated parties: the festive sharing menu</li><li>Standing parties: bites and bowls</li></ul></div>"""
 
-f = head("Christmas at Canal | Christmas Day Lunch & Festive Menu, Westbourne Park",
+f = head("Christmas Day Lunch & Festive Menu | Canal, Westbourne Park",
          "Christmas Day lunch (£100) and a £68 festive sharing menu at Canal on the Grand Union Canal. Christmas parties for up to 150 with the terrace.", "festive")
 f += header("festive.html")
 f += f"""
@@ -881,6 +881,20 @@ def redirect(name, to):
 <body><a href="{to}">Continue to Canal</a></body></html>
 """)
 
+
+def slash_stub(path):
+    """/path/ used to 301 to /path on the old Webflow site; GitHub Pages 404s it, so serve a redirect stub."""
+    os.makedirs(os.path.join(OUT, path), exist_ok=True)
+    write(f"{path}/index.html", f"""<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Canal</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{path}">
+<meta http-equiv="refresh" content="0; url=/{path}">
+<script>location.replace("/{path}" + location.search + location.hash)</script></head>
+<body><a href="/{path}">Continue to Canal</a></body></html>
+""")
+
+
+for _p in ["our-menus", "festive", "groups", "find-us", "faq-t-c", "blog"] + ["blog/" + x for x in BLOG_ORDER]:
+    slash_stub(_p)
 
 redirect("menus.html", "our-menus.html")   # preview-site names
 redirect("faq.html", "faq-t-c.html")
