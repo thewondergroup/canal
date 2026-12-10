@@ -28,7 +28,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/GeigyLLSub-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY"></noscript>
 <link rel="stylesheet" href="css/style.css?v=41">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Canal","url":"https://www.canalrestaurant.com/",
@@ -39,6 +39,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"20:30"}],
 "acceptsReservations":"https://www.sevenrooms.com/explore/canalrestaurant/reservations/create/search/","sameAs":["https://www.instagram.com/canal.canal.canal/"]}
 </script>
+<link rel="preload" as="image" href="video/v-terrace-table.jpg" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="video/v-wall-pasta.jpg" media="(min-width:901px)" fetchpriority="high">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -64,9 +66,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <section class="hero split">
   <div class="media">
-    <video autoplay muted loop playsinline poster="video/v-wall-pasta.jpg" aria-label="A plate of pasta on the canal wall, the water moving behind"><source src="video/v-wall-pasta.mp4" type="video/mp4"></video>
-    <video autoplay muted loop playsinline poster="video/v-terrace-man.jpg" aria-label="Lunch on the terrace beside the canal, seen from above"><source src="video/v-terrace-man.mp4" type="video/mp4"></video>
-    <video class="m-only" autoplay muted loop playsinline poster="video/v-terrace-table.jpg" aria-label="A group at lunch on the terrace, seen from above"><source src="video/v-terrace-table.mp4" type="video/mp4"></video>
+    <video data-inview preload="none" muted loop playsinline poster="video/v-wall-pasta.jpg" aria-label="A plate of pasta on the canal wall, the water moving behind"><source src="video/v-wall-pasta.mp4" type="video/mp4"></video>
+    <video data-inview preload="none" muted loop playsinline poster="video/v-terrace-man.jpg" aria-label="Lunch on the terrace beside the canal, seen from above"><source src="video/v-terrace-man.mp4" type="video/mp4"></video>
+    <video class="m-only" data-inview preload="none" muted loop playsinline poster="video/v-terrace-table.jpg" aria-label="A group at lunch on the terrace, seen from above"><source src="video/v-terrace-table.mp4" type="video/mp4"></video>
   </div>
   <div class="center">
     <h1 class="vh">Canal: a modern European waterside restaurant in Westbourne Park</h1>

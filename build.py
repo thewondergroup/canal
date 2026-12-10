@@ -98,7 +98,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/GeigyLLSub-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY"></noscript>
 <link rel="stylesheet" href="css/style.css?v=41">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Restaurant","name":"Canal","url":"https://www.canalrestaurant.com/",
@@ -397,6 +397,13 @@ h += f"""
 {signup('')}
 """
 h += FOOT
+# Home performance: preload the mobile hero poster; don't download the hero videos that are hidden at this breakpoint
+h = h.replace("</head>", '<link rel="preload" as="image" href="video/v-terrace-table.jpg" media="(max-width:900px)" fetchpriority="high">\n'
+              '<link rel="preload" as="image" href="video/v-wall-pasta.jpg" media="(min-width:901px)" fetchpriority="high">\n</head>', 1)
+_hero_end = h.index('</section>', h.index('<section class="hero split">'))
+_hero = h[h.index('<section class="hero split">'):_hero_end]
+_hero2 = _hero.replace("<video autoplay muted", '<video data-inview preload="none" muted').replace('<video class="m-only" autoplay muted', '<video class="m-only" data-inview preload="none" muted')
+h = h.replace(_hero, _hero2, 1)
 write("index.html", h)
 
 # ===================================================================== SHARED (inner pages)
