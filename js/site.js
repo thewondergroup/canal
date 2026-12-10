@@ -104,6 +104,7 @@
         f.reset();
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'newsletter_signup' });
+        f.dispatchEvent(new CustomEvent('nl:done', { bubbles: true }));
       }).catch(function () {
         if (m) m.textContent = 'Sorry, that didn’t go through. Please try again, or email hello@canalrestaurant.com.';
       }).then(function () { if (btn) btn.disabled = false; });
@@ -152,4 +153,25 @@
     else if(k==='save')apply(ca.checked,cm.checked)});
   document.addEventListener('click',function(e){var o=e.target.closest('[data-cc-open]');if(o){e.preventDefault();open()}});
   if(!get())box.hidden=false;
+})();
+
+// Newsletter popup: once per visitor, after the cookie choice, after 25s or half a page
+(function(){
+  var box=document.getElementById('nlp');if(!box)return;
+  var K='cn_nlp',DAY=864e5;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var st=get(K);
+  if(st==='done'||(st&&Date.now()-(+st)<30*DAY))return;
+  var shown=false,t0=Date.now();
+  function ready(){return !!get('cn_consent')&&document.getElementById('cc').hidden}
+  function show(){if(shown||!ready())return;shown=true;box.hidden=false;requestAnimationFrame(function(){box.classList.add('on')});
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'newsletter_popup_view'})}
+  function close(){box.classList.remove('on');set(K,String(Date.now()));setTimeout(function(){box.hidden=true},400)}
+  box.querySelector('.nlp-x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&shown&&!box.hidden)close()});
+  box.addEventListener('nl:done',function(){set(K,'done');setTimeout(close,2200);set(K,'done')});
+  document.addEventListener('nl:done',function(e){if(!box.contains(e.target))set(K,'done')});
+  setInterval(function(){if(!shown&&Date.now()-t0>25000)show()},1000);
+  window.addEventListener('scroll',function(){if(!shown&&scrollY>(document.body.scrollHeight-innerHeight)*0.5&&Date.now()-t0>6000)show()},{passive:true});
 })();
