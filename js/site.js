@@ -83,13 +83,30 @@
     });
   });
 
-  // Newsletter (swap in the real list endpoint before launch)
+  // Newsletter -> Klaviyo (same company + list the old Webflow site used)
   document.querySelectorAll('.signup').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var m = f.parentElement.querySelector('.msg');
-      if (m) m.textContent = 'Splish, splash. You’re on the list.';
-      f.reset();
+      var email = (f.querySelector('input[type=email]').value || '').trim();
+      var btn = f.querySelector('button');
+      if (!email) return;
+      if (btn) btn.disabled = true;
+      fetch('https://a.klaviyo.com/client/subscriptions/?company_id=V47eDn', {
+        method: 'POST',
+        headers: { 'revision': '2023-08-15', 'content-type': 'application/json' },
+        body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'Canal Email Form',
+          profile: { data: { type: 'profile', attributes: { email: email } } } },
+          relationships: { list: { data: { type: 'list', id: 'VYVkN4' } } } } })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('klaviyo ' + r.status);
+        if (m) m.textContent = 'Splish, splash. You’re on the list.';
+        f.reset();
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'newsletter_signup' });
+      }).catch(function () {
+        if (m) m.textContent = 'Sorry, that didn’t go through. Please try again, or email hello@canalrestaurant.com.';
+      }).then(function () { if (btn) btn.disabled = false; });
     });
   });
 
@@ -101,6 +118,8 @@
       var d = new FormData(enq);
       var lines = ['Name: ' + d.get('name'), 'Email: ' + d.get('email'), 'Phone: ' + d.get('phone'),
         'Guests: ' + d.get('guests'), 'Date: ' + d.get('date'), 'Event: ' + d.get('type'), '', d.get('message') || ''];
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'enquiry_form_submit', enquiry_type: d.get('type') || '' });
       var m = enq.querySelector('.msg');
       if (m) m.textContent = 'Opening an email to hello@canalrestaurant.com…';
       window.location.href = 'mailto:hello@canalrestaurant.com?subject=' +

@@ -168,7 +168,7 @@ FOOT = f"""<footer class="footer">
   </div>
 </div>
 <script src="js/config.js?v=7"></script>
-<script src="js/site.js?v=10"></script>
+<script src="js/site.js?v=11"></script>
 <script src="js/live.js?v=7"></script>
 <script src="js/ripple.js?v=7"></script>
 <script src="js/menus.js?v=7"></script>
@@ -185,6 +185,7 @@ def signup(bg="blush"):
       <p class="body" style="margin-bottom:18px">New menus, supper clubs, summer parties and first dibs on Christmas. Not too often, promise.</p>
       <form class="signup"><label class="sr" for="em">Email</label><input id="em" type="email" placeholder="Your email" required><button class="btn" type="submit">Subscribe</button></form>
       <p class="msg" aria-live="polite"></p>
+      <p class="body muted" style="font-size:12px;margin-top:10px">By subscribing you agree to receive emails from Canal. Unsubscribe at any time. See our <a href="faq-t-c.html#privacy-policy">privacy policy</a>.</p>
     </div>
   </div>
 </section>
