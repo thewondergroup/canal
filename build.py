@@ -71,6 +71,9 @@ def head(title, desc, slug, solid=False, base="", og=None, extra="", otype="webs
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500}});
+try{{var c=JSON.parse(localStorage.getItem('cn_consent')||'null');if(c&&c.v===1&&Date.now()-c.t<15552000000){{gtag('consent','update',{{analytics_storage:c.a?'granted':'denied',ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied'}})}}}}catch(e){{}}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
 new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
@@ -96,7 +99,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preload" href="fonts/GeigyLLSub-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap&text=THEWONDRAGCY">
-<link rel="stylesheet" href="css/style.css?v=39">
+<link rel="stylesheet" href="css/style.css?v=40">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Restaurant","name":"Canal","url":"https://www.canalrestaurant.com/",
 "image":"https://www.canalrestaurant.com/img/og.jpg","hasMenu":"https://www.canalrestaurant.com/our-menus",
@@ -147,11 +150,25 @@ FOOT = f"""<footer class="footer">
       <div><h4>Say hello</h4><ul><li><a href="mailto:hello@canalrestaurant.com">hello@canalrestaurant.com</a></li><li><a href="tel:+442081766073">020 8176 6073</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">@canal.canal.canal</a></li><li>Press: <a href="mailto:canal@crabcommunications.com">canal@crabcommunications.com</a></li></ul></div>
       <div><h4>More</h4><ul><li><a href="{BOOK}" target="_blank" rel="noopener">Book a table</a></li><li><a href="{GIFT}" target="_blank" rel="noopener">Gift vouchers</a></li><li><a href="groups.html">Private hire</a></li><li><a href="faq-t-c.html">FAQs &amp; terms</a></li><li><a href="blog.html">Blog</a></li><li><a href="mailto:careers@canalrestaurant.com">Careers</a></li></ul></div>
     </div>
-    <div class="fbottom"><span>© Canal 2026</span><span>Splish, splash.</span><a class="credit" href="https://thewonderagency.co" target="_blank" rel="noopener">Website by <span>The Wonder Agency</span></a></div>
+    <div class="fbottom"><span>© Canal 2026</span><span>Splish, splash.</span><a href="#" data-cc-open>Cookie settings</a><a class="credit" href="https://thewonderagency.co" target="_blank" rel="noopener">Website by <span>The Wonder Agency</span></a></div>
   </div>
 </footer>
+<div class="cc" id="cc" role="dialog" aria-labelledby="cc-t" hidden>
+  <div class="cc-main">
+    <p class="cc-t" id="cc-t">Cookies</p>
+    <p class="cc-p">We use cookies to see how our website is used and to measure our advertising. You choose: accept all, reject everything that is not essential, or pick. See our <a href="faq-t-c.html#privacy-policy">privacy policy</a>.</p>
+    <div class="cc-b"><button type="button" class="cc-btn" data-cc="reject">Reject all</button><button type="button" class="cc-btn" data-cc="choose">Choose</button><button type="button" class="cc-btn cc-go" data-cc="accept">Accept all</button></div>
+  </div>
+  <div class="cc-pref" hidden>
+    <p class="cc-t">Your choices</p>
+    <label class="cc-row"><span><b>Essential</b><i>Needed for the website to work. Always on.</i></span><input type="checkbox" checked disabled></label>
+    <label class="cc-row"><span><b>Analytics</b><i>Google Analytics and Microsoft Clarity, so we can see which pages are used.</i></span><input type="checkbox" id="cc-a"></label>
+    <label class="cc-row"><span><b>Marketing</b><i>Meta (Facebook and Instagram) measurement for our advertising.</i></span><input type="checkbox" id="cc-m"></label>
+    <div class="cc-b"><button type="button" class="cc-btn" data-cc="back">Back</button><button type="button" class="cc-btn cc-go" data-cc="save">Save choices</button></div>
+  </div>
+</div>
 <script src="js/config.js?v=7"></script>
-<script src="js/site.js?v=9"></script>
+<script src="js/site.js?v=10"></script>
 <script src="js/live.js?v=7"></script>
 <script src="js/ripple.js?v=7"></script>
 <script src="js/menus.js?v=7"></script>
@@ -710,7 +727,7 @@ q += f"""
     <h3 id="bookings">Bookings</h3>
     <p>Bookings are for dining. Outdoor tables are part heated and part covered and subject to the weather. Card details secure bookings; late cancellations and no-shows are charged as set out above.</p>
     <h3 id="privacy-policy">Privacy</h3>
-    <p>When you book or sign up we collect your name, email, phone number and, where given, address. We don’t store card details or share your data beyond the booking and events platforms that run the restaurant. Email hello@canalrestaurant.com to see, correct or delete your data; we may need to verify your identity. Anything shared publicly on social media may stay visible there. We’ll post any changes to this policy here.</p>
+    <p>When you book or sign up we collect your name, email, phone number and, where given, address. We don’t store card details or share your data beyond the booking and events platforms that run the restaurant. Email hello@canalrestaurant.com to see, correct or delete your data; we may need to verify your identity. Our website uses cookies for analytics (Google Analytics, Microsoft Clarity) and advertising measurement (Meta) only if you accept them; you can change your choice at any time with “Cookie settings” in the footer. Anything shared publicly on social media may stay visible there. We’ll post any changes to this policy here.</p>
     <h3 id="complaints">Complaints</h3>
     <p>We’d always rather hear it on the day. Otherwise email hello@canalrestaurant.com or write to Quality Restaurants Limited, MCA, One Canada Square, 9th Floor, London E14 5AA. We aim to propose a course of action within one working week.</p>
   </div>
