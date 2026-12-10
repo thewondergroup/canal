@@ -171,7 +171,7 @@ FOOT = f"""<footer class="footer">
 <script src="js/site.js?v=11"></script>
 <script src="js/live.js?v=7"></script>
 <script src="js/ripple.js?v=7"></script>
-<script src="js/menus.js?v=7"></script>
+<script src="js/menus.js?v=8"></script>
 </body>
 </html>
 """

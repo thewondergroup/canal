@@ -44,7 +44,7 @@
       var secs = menus[m]._order.map(function (s) {
         return '<div class="menu-sec rv in"><h3>' + esc(s) + '</h3><ul>' + menus[m][s].map(function (it) {
           var tag = it.tag ? '<span class="mtag">' + esc(it.tag) + '</span>' : '';
-          return '<li><div><span class="mi">' + esc(it.item) + tag + '</span>' + (it.description ? '<span class="md">' + esc(it.description) + '</span>' : '') +
+          return '<li><div><span class="mi">' + esc(it.item) + '</span>' + (it.description ? '<span class="md">' + esc(it.description) + '</span>' : '') + tag +
             '</div><span class="mp">' + esc(price(it.price)) + '</span></li>';
         }).join('') + '</ul></div>';
       }).join('');
