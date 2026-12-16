@@ -760,7 +760,7 @@ write("faq-t-c.html", q)
 # ===================================================================== BLOG (kept at the old Webflow URLs)
 import re as _re
 SITE = "https://www.canalrestaurant.com/"
-BLOG_ORDER = ["how-canal-sources-its-ingredients", "grand-union-canal-walk-west-london", "canal-seasonal-menu-explained", "romantic-restaurant-london", "large-group-dinner-west-london",
+BLOG_ORDER = ["booking-a-table-at-canal", "how-canal-sources-its-ingredients", "grand-union-canal-walk-west-london", "canal-seasonal-menu-explained", "romantic-restaurant-london", "large-group-dinner-west-london",
     "corporate-dinner-west-london", "best-looking-new-restaurants-london", "family-restaurant-west-london",
     "autumn-dining-canal-west-london", "canalside-dining-in-london", "what-to-order-from-canal-menu",
     "seasonal-eating-at-canal", "table-cheeseburger-canal-westbourne-park", "birthday-dinner-in-west-london",
@@ -769,6 +769,7 @@ BLOG_ORDER = ["how-canal-sources-its-ingredients", "grand-union-canal-walk-west-
     "summer-dining-canal-terrace-west-london", "best-outdoor-restaurant-terraces-in-london", "sunday-lunch-west-london",
     "canal-restaurant-westbourne-park-origin-story"]
 BLOG_IMG = {
+    "booking-a-table-at-canal": ("bar-tables.webp", "Tables laid with glasses and plates beside the bar at Canal in Westbourne Park"),
     "how-canal-sources-its-ingredients": ("chef-fish.jpg", "A chef holding a whole fish beside the Grand Union Canal at Canal in Westbourne Park"),
     "grand-union-canal-walk-west-london": ("terrace-turbot-shrimp.jpg", "Turbot and shrimp dish served on the terrace at Canal in Westbourne Park"),
     "autumn-dining-canal-west-london": ("window-table.jpg", "A window table at Canal looking out to the water"),
@@ -817,8 +818,10 @@ def fix_links(html):
             u, ext = GIFT, True
         elif _re.search(r"canalrestaurant\.com/?#Menus", u) or u.rstrip("/").endswith("/our-menus"):
             u = "our-menus.html"
-        elif "group-events-enquire" in u:
+        elif "group-events-enquire" in u or _re.search(r"canalrestaurant\.com/groups/?$", u):
             u = "groups.html"
+        elif _re.search(r"canalrestaurant\.com/(festive|find-us)/?$", u):
+            u = u.rstrip("/").rsplit("/", 1)[1] + ".html"
         elif "/faq-t-c" in u:
             u = "faq-t-c.html" + ("#" + u.split("#")[1] if "#" in u else "")
         elif "canalrestaurant.com/blog/" in u:
