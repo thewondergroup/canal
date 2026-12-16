@@ -180,7 +180,7 @@ FOOT = f"""<footer class="footer">
   </div>
 </div>
 <script src="js/config.js?v=7"></script>
-<script src="js/site.js?v=12"></script>
+<script src="js/site.js?v=13"></script>
 <script src="js/live.js?v=7"></script>
 <script src="js/ripple.js?v=7"></script>
 <script src="js/menus.js?v=8"></script>

@@ -175,3 +175,31 @@
   setInterval(function(){if(!shown&&Date.now()-t0>25000)show()},1000);
   window.addEventListener('scroll',function(){if(!shown&&scrollY>(document.body.scrollHeight-innerHeight)*0.5&&Date.now()-t0>6000)show()},{passive:true});
 })();
+
+// Ad bookings: visitors who land from a tagged Meta ad get that campaign's SevenRooms tracking code on every Book link
+(function () {
+  // utm_campaign on the ad -> tracking code created in SevenRooms
+  var CODES = {
+    christmas: 'canal-christmas',
+    christmas_reels: 'canal-christmas',
+    christmas_statics: 'canal-christmas',
+    general_awareness: 'canal-general-awareness'
+  };
+  var KEY = 'cn_book_tag', code = null;
+  var q = new URLSearchParams(location.search), c = q.get('utm_campaign');
+  if (q.get('utm_medium') === 'meta_ads' && c && Object.prototype.hasOwnProperty.call(CODES, c)) {
+    code = CODES[c];
+    try { sessionStorage.setItem(KEY, code); } catch (e) {}
+  } else {
+    try { code = sessionStorage.getItem(KEY); } catch (e) {}
+  }
+  if (!code) return;
+  document.querySelectorAll('a[href*="sevenrooms.com"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      if (u.hostname !== 'www.sevenrooms.com' || u.pathname.indexOf('/canalrestaurant/') < 0) return;
+      u.searchParams.set('tracking', code);
+      a.href = u.toString();
+    } catch (e) {}
+  });
+})();
