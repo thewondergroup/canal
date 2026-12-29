@@ -760,7 +760,7 @@ write("faq-t-c.html", q)
 # ===================================================================== BLOG (kept at the old Webflow URLs)
 import re as _re
 SITE = "https://www.canalrestaurant.com/"
-BLOG_ORDER = ["winter-terrace-dining-at-canal", "booking-a-table-at-canal", "how-canal-sources-its-ingredients", "grand-union-canal-walk-west-london", "canal-seasonal-menu-explained", "romantic-restaurant-london", "large-group-dinner-west-london",
+BLOG_ORDER = ["how-to-get-to-canal-westbourne-park", "the-joy-of-the-long-lunch", "winter-terrace-dining-at-canal", "booking-a-table-at-canal", "how-canal-sources-its-ingredients", "grand-union-canal-walk-west-london", "canal-seasonal-menu-explained", "romantic-restaurant-london", "large-group-dinner-west-london",
     "corporate-dinner-west-london", "best-looking-new-restaurants-london", "family-restaurant-west-london",
     "autumn-dining-canal-west-london", "canalside-dining-in-london", "what-to-order-from-canal-menu",
     "seasonal-eating-at-canal", "table-cheeseburger-canal-westbourne-park", "birthday-dinner-in-west-london",
@@ -769,6 +769,8 @@ BLOG_ORDER = ["winter-terrace-dining-at-canal", "booking-a-table-at-canal", "how
     "summer-dining-canal-terrace-west-london", "best-outdoor-restaurant-terraces-in-london", "sunday-lunch-west-london",
     "canal-restaurant-westbourne-park-origin-story"]
 BLOG_IMG = {
+    "how-to-get-to-canal-westbourne-park": ("terrace.jpg", "Plates on a zinc table beside a red narrowboat on the Grand Union Canal at Canal in Westbourne Park"),
+    "the-joy-of-the-long-lunch": ("long-lunch.jpg", "Crumbed schnitzel topped with fennel salad on a Canal plate at lunch in Westbourne Park"),
     "winter-terrace-dining-at-canal": ("hero.jpg", "Sharing plates laid on a sunlit table at Canal in Westbourne Park"),
     "booking-a-table-at-canal": ("bar-tables.webp", "Tables laid with glasses and plates beside the bar at Canal in Westbourne Park"),
     "how-canal-sources-its-ingredients": ("chef-fish.jpg", "A chef holding a whole fish beside the Grand Union Canal at Canal in Westbourne Park"),
